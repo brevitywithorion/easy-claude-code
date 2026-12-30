@@ -119,12 +119,16 @@ class MockMCPServer:
         if name == "list_directory":
             path = args.get("path", ".")
             try:
-                entries = os.listdir(path)
+                entries = sorted(os.listdir(path))
+                limit = 20
                 lines = []
-                for e in sorted(entries)[:20]:
+                for e in entries[:limit]:
                     full = os.path.join(path, e)
                     tag = "/" if os.path.isdir(full) else ""
                     lines.append(f"  {e}{tag}")
+                omitted = len(entries) - limit
+                if omitted > 0:
+                    lines.append(f"  ...（另有 {omitted} 项未显示，最多显示 {limit} 项）")
                 return "\n".join(lines) or "(空目录)"
             except Exception as e:
                 return f"[错误] {e}"
