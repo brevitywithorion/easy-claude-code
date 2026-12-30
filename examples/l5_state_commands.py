@@ -163,7 +163,8 @@ def cmd_model(store: AppStateStore, args: str) -> str:
     model = args.strip()
     if not model:
         return f"当前模型: {store.get().model}"
-    store.set(lambda s: replace(s, model=model))
+    # 选择当前模型时返回原对象：store.set 不记录历史，也不触发 on_change
+    store.set(lambda s: s if s.model == model else replace(s, model=model))
     return f"已切换到: {model}"
 
 def cmd_cost(store: AppStateStore, _args: str) -> str:
