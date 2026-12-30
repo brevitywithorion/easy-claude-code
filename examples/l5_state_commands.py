@@ -183,6 +183,8 @@ def cmd_compact(store: AppStateStore, _args: str) -> str:
     真实实现会调用模型生成摘要后替换历史；这里只做演示。
     """
     count = len(store.get().messages)
+    if not count:
+        return "没有可压缩的消息"
     store.set(lambda s: replace(s,
         messages=({"role": "system", "content": f"[已压缩 {count} 条历史消息]"},)
     ))
