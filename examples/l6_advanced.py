@@ -311,9 +311,10 @@ if __name__ == "__main__":
     tracker.record(input_tokens=1800, output_tokens=150)   # 第 2 轮：工具调用结果
     tracker.record(input_tokens=2100, output_tokens=450)   # 第 3 轮：最终回答
 
+    print("以上汇总包含全部 3 次模拟调用。")
     print(tracker.summary())
     print()
-    print("对比不同模型的费用（相同 token 量）:")
+    print("对比不同模型的费用（仅使用第 3 次调用：输入 token 2,100，输出 token 450）:")
     for model in MODEL_PRICES:
         t = CostTracker(model=model)
         t.record(2100, 450)
