@@ -48,6 +48,25 @@ Reproducible offline sequence:
 3. Run /compact again  → returns "历史已压缩为摘要"; keeps "[已压缩 2 条历史消息]" and undo depth is unchanged
 ```
 
+### Offline Simulated Costs and `/clear`
+
+The offline demo makes no real model requests and incurs no provider billing. Starting from `$0.0000`, each ordinary input adds a fixed simulated cost of `$0.0002`. `/cost` only displays the cumulative amount, and neither `/cost` nor `/clear` adds any cost. `/clear` removes the conversation messages but preserves the cumulative simulated amount.
+
+A reproducible synthetic sequence, with one input per line:
+
+```text
+hi → /cost → /clear → /cost → again → /cost
+```
+
+| Step | Input | Result |
+| --- | --- | --- |
+| 1 | `hi` | Adds a simulated `$0.0002` |
+| 2 | `/cost` | Displays `$0.0002` |
+| 3 | `/clear` | Clears messages and keeps the cumulative amount |
+| 4 | `/cost` | Displays `$0.0002` |
+| 5 | `again` | Adds another simulated `$0.0002` |
+| 6 | `/cost` | Displays `$0.0004` |
+
 ## Questions To Answer
 
 1. Why should message history not simply live inside a global singleton?
